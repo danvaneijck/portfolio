@@ -53,11 +53,11 @@ jobs:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
-          ping: 100.103.91.20
+          ping: ${{ secrets.SERVER_HOST }}
       - name: Deploy to server
         env:
           SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
-          SERVER_HOST: 100.103.91.20 # trippy's tailnet IP
+          SERVER_HOST: ${{ secrets.SERVER_HOST }} # trippy's tailnet IP
           SERVER_USER: ${{ secrets.SERVER_USER }}
           TAG: ${{ steps.version.outputs.tag }}
         run: |
